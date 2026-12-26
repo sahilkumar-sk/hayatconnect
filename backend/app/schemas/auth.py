@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -7,7 +9,8 @@ class RegisterRequest(BaseModel):
     email: str | None = None
     password: str = Field(..., min_length=8)
     blood_group: str | None = None
-    role: str = "donor"  # donor | requester
+    # Admin accounts must never be created through public sign-up
+    role: Literal["donor", "requester"] = "donor"
     area: str | None = None
     latitude: float | None = None
     longitude: float | None = None
