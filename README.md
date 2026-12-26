@@ -2,7 +2,7 @@
 
 **Blood Donation Matching Platform for Karachi**
 
-HayatConnect connects patients who urgently need blood with nearby, verified donors using AI-powered matching. Built to solve the real problem of families scrambling on social media to find blood donors at odd hours.
+HayatConnect connects patients who urgently need blood with compatible donors nearby, ranked by a weighted score. Built to solve the real problem of families scrambling on social media to find blood donors at odd hours.
 
 ## Tech Stack
 
@@ -11,11 +11,9 @@ HayatConnect connects patients who urgently need blood with nearby, verified don
 | Frontend | Next.js 14, React, Tailwind CSS, TypeScript |
 | Backend | FastAPI (Python), async |
 | Database | PostgreSQL 16 + Alembic migrations |
-| Cache | Redis |
-| Auth | JWT + phone OTP (Twilio) |
-| AI/ML | scikit-learn, XGBoost (donor ranking & fraud detection) |
-| Maps | Leaflet + OpenStreetMap |
-| Notifications | Firebase Cloud Messaging + SMS |
+| Auth | JWT access and refresh tokens |
+| Donor matching | Weighted score: distance, reliability, time since last donation, preferred hours, blood group |
+| Notifications | SMS through Twilio (printed to the console by default) |
 
 ## Getting Started
 
@@ -24,7 +22,6 @@ HayatConnect connects patients who urgently need blood with nearby, verified don
 - Node.js 18+
 - Python 3.11+
 - PostgreSQL 16
-- Redis
 
 ### Backend Setup
 
@@ -75,10 +72,22 @@ hayatconnect/
 │   │   ├── schemas/       # Pydantic request/response schemas
 │   │   ├── routers/       # API route handlers
 │   │   └── services/      # Business logic
-│   ├── alembic/           # Database migrations
-│   └── tests/
+│   └── alembic/           # Database migrations
 └── README.md
 ```
+
+## Admin Accounts
+
+Public sign-up creates donor and requester accounts only. The admin role is set directly in the database.
+
+## Not Built Yet
+
+- Sending phone verification codes by SMS (the API creates codes and logs them)
+- Fraud detection (the database table exists, but nothing fills it)
+- Maps
+- Push notifications
+- Donation history
+- Automated tests
 
 ## License
 
